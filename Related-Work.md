@@ -4,7 +4,7 @@ Here is related interactive ideas
 
 Other Javascript compilers
 
- * [http://www.cs.uu.nl/wiki/UHC](http://www.cs.uu.nl/wiki/UHC)
-   * [http://uu-computerscience.github.com/uhc-js/](http://uu-computerscience.github.com/uhc-js/)
-
+ * http://uu-computerscience.github.com/uhc-js/ -- The Javascript backend form UHC
+   * http://www.cs.uu.nl/wiki/UHC](http://www.cs.uu.nl/wiki/UHC - The Utrecht Haskell Compiler.
  * https://github.com/faylang/fay/wiki A proper subset of Haskell that compiles to JavaScript.
+
