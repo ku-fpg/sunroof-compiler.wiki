@@ -2,9 +2,9 @@ This is a list of all major types and functions in Sunroof.
 
 # Types
 
- * ``JSBool''  - boolean
- * JSObject - object
- * (JSFunction a b - function, a
+ * ``JSBool`` - boolean
+ * ``JSObject - object
+ * ``(JSArgument a, Sunroof b) => JSFunction a b`` - function "objects".
 
 # Classes
 
