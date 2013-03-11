@@ -32,5 +32,5 @@ This requires the following imports:
 
     import Data.Boolean ( BooleanOf, IfB(..), EqB(..) )
     import Language.Sunroof.Classes ( Sunroof(..) )
-    import Language.Sunroof.JS.JSBool ( JSBool, jsIfB )
+    import Language.Sunroof.JS.Bool ( JSBool, jsIfB )
     import Language.Sunroof.JS.Object ( JSObject )
