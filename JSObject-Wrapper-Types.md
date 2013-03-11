@@ -27,3 +27,10 @@ Here an example implemention for the type not existing type `JSWrapper`. It is a
     -- | Reference equality, not value equality.
     instance EqB JSWrapper where
       (JSWrapper a) ==* (JSWrapper b) = a ==* b
+
+This requires the following imports:
+
+    import Data.Boolean ( BooleanOf, IfB(..), EqB(..) )
+    import Language.Sunroof.Classes ( Sunroof(..) )
+    import Language.Sunroof.JS.JSBool ( JSBool, jsIfB )
+    import Language.Sunroof.JS.Object ( JSObject )
