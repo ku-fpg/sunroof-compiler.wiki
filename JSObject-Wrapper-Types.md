@@ -1,6 +1,5 @@
 It is sometimes useful to introduce wrapper types (e.g. `JSDate`, `JSCanvas`) around `JSObject` to gain a bit more type safty. When implementing these don't forget to provide the following instances:
 
-* `Show` - A prerequisite for `Sunroof`. Do **not** derive this instance! It is used as default implementation for `showVar` in `Sunroof`. A derived instance will not produce valid Javascript.
 * `Sunroof` - All these wrapper types should be sunroof values (otherwise they are useless).
 * `BooleanOf` - Without this binding using the type inside `if-then-else` is impossible.
 * `IfB` - Without `ifB` will not be available for the wrapper.
@@ -8,7 +7,7 @@ It is sometimes useful to introduce wrapper types (e.g. `JSDate`, `JSCanvas`) ar
 
 ## Example
 
-Here an example implemention for the not existing type `JSWrapper`. It is advised to provide the comment for `EqB` in the example to ensure that readers of the documentation know what is going on.
+Here an example implemention for the not existing type `JSWrapper`. It is advised to provide the comment for `EqB` in the example to ensure that readers of the documentation know what is going on. The `Show` instance given is convenient for debugging but not necessary.
 
 ```haskell
 newtype JSWrapper = JSWrapper JSObject
