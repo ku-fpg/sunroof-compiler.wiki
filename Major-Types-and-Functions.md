@@ -2,9 +2,24 @@ This is a list of all major types and functions in Sunroof.
 
 # Types
 
- * ``JSBool`` - boolean
- * ``JSObject - object
- * ``(JSArgument a, Sunroof b) => JSFunction a b`` - function "objects".
+ * `()` - Null or void
+ * `JSBool` - Booleans
+ * `JSNumber` - Numbers
+ * `JSString` - Strings
+ * `JSObject` - Objects
+ * `(Sunroof a) => JSArray a` - Arrays
+ * `(JSArgument a, Sunroof b) => JSFunction a b` - Functions (`a -> b`)
+
+## Wrappers
+
+ * `JSCanvas` - The canvas context
+ * `JSDate` - Date objects
+ * `JSConsole` - The debugging and logging console
+
+## Concurrency
+
+ * `JSRef` - `MVar` in Javascript
+ * `JSChan` - `Chan` in Javascript
 
 # Classes
 
@@ -18,6 +33,5 @@ instances:
 <tr><th>Sunroof</th><th>JSArgument</th><th>SunroofResults<
 </tr>
 </table>
-
 
 
