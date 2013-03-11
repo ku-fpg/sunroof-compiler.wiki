@@ -10,29 +10,33 @@ It is sometimes useful to introduce wrapper types (e.g. `JSDate`, `JSCanvas`) ar
 
 Here an example implemention for the type not existing type `JSWrapper`. It is advised to provide the comment for `EqB` that is given in the example to ensure that readers of the documentation know what is going on.
 
-    newtype JSWrapper = JSWrapper JSObject
-    
-    instance Show JSWrapper where
-      show (JSWrapper o) = show o
-    
-    instance Sunroof JSWrapper where
-      box = JSWrapper . box
-      unbox (JSWrapper o) = unbox o
-    
-    type instance BooleanOf JSWrapper = JSBool
-    
-    instance IfB JSWrapper where
-      ifB = jsIfB
-    
-    -- | Reference equality, not value equality.
-    instance EqB JSWrapper where
-      (JSWrapper a) ==* (JSWrapper b) = a ==* b
+```haskell
+newtype JSWrapper = JSWrapper JSObject
+
+instance Show JSWrapper where
+  show (JSWrapper o) = show o
+
+instance Sunroof JSWrapper where
+  box = JSWrapper . box
+  unbox (JSWrapper o) = unbox o
+
+type instance BooleanOf JSWrapper = JSBool
+
+instance IfB JSWrapper where
+  ifB = jsIfB
+
+-- | Reference equality, not value equality.
+instance EqB JSWrapper where
+  (JSWrapper a) ==* (JSWrapper b) = a ==* b
+```
 
 This requires the following imports and language extensions:
 
-    {-# LANGUAGE TypeFamilies #-}
-    
-    import Data.Boolean ( BooleanOf, IfB(..), EqB(..) )
-    import Language.Sunroof.Classes ( Sunroof(..) )
-    import Language.Sunroof.JS.Bool ( JSBool, jsIfB )
-    import Language.Sunroof.JS.Object ( JSObject )
+```haskell
+{-# LANGUAGE TypeFamilies #-}
+
+import Data.Boolean ( BooleanOf, IfB(..), EqB(..) )
+import Language.Sunroof.Classes ( Sunroof(..) )
+import Language.Sunroof.JS.Bool ( JSBool, jsIfB )
+import Language.Sunroof.JS.Object ( JSObject )
+```
