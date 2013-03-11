@@ -28,8 +28,10 @@ Here an example implemention for the type not existing type `JSWrapper`. It is a
     instance EqB JSWrapper where
       (JSWrapper a) ==* (JSWrapper b) = a ==* b
 
-This requires the following imports:
+This requires the following imports and language extensions:
 
+    {-# LANGUAGE TypeFamilies #-}
+    
     import Data.Boolean ( BooleanOf, IfB(..), EqB(..) )
     import Language.Sunroof.Classes ( Sunroof(..) )
     import Language.Sunroof.JS.Bool ( JSBool, jsIfB )
