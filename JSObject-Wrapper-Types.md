@@ -8,7 +8,7 @@ It is sometimes useful to introduce wrapper types (e.g. `JSDate`, `JSCanvas`) ar
 
 ## Example
 
-Here an example implemention for the type not existing type `JSWrapper`. It is advised to provide the comment for `EqB` that is given in the example to ensure that readers of the documentation know what is going on.
+Here an example implemention for the not existing type `JSWrapper`. It is advised to provide the comment for `EqB` in the example to ensure that readers of the documentation know what is going on.
 
 ```haskell
 newtype JSWrapper = JSWrapper JSObject
