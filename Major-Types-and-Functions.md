@@ -9,6 +9,7 @@ This is a list of all major types and functions in Sunroof.
  * `JSObject` - Objects
  * `(Sunroof a) => JSArray a` - Arrays
  * `(JSArgument a, Sunroof b) => JSFunction a b` - Functions (`a -> b`)
+ * `JSRef` - `IORef` in Javascript
 
 ## Wrappers
 
@@ -18,7 +19,7 @@ This is a list of all major types and functions in Sunroof.
 
 ## Concurrency
 
- * `JSRef` - `MVar` in Javascript or is it `IORef`? It can be used for both purposes.
+ * `MISSING` - `MVar` in Javascript
  * `JSChan` - `Chan` in Javascript
 
 # Classes
@@ -33,5 +34,4 @@ instances:
 <tr><th>Sunroof</th><th>JSArgument</th><th>SunroofResults<
 </tr>
 </table>
-
 
