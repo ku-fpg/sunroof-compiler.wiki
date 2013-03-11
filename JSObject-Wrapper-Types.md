@@ -1,6 +1,6 @@
 It is sometimes useful to introduce wrapper types (e.g. `JSDate`, `JSCanvas`) around `JSObject` to gain a bit more type safty. When implementing these don't forget to provide the following instances:
 
-* `Show` - A prerequisite for `Sunroof`. Do **not** derive this instance! It is used a default implementation for `showVar` in `Sunroof`. A derived instance will not produce valid Javascript.
+* `Show` - A prerequisite for `Sunroof`. Do **not** derive this instance! It is used as default implementation for `showVar` in `Sunroof`. A derived instance will not produce valid Javascript.
 * `Sunroof` - All these wrapper types should be sunroof values (otherwise they are useless).
 * `BooleanOf` - Without this binding using the type inside `if-then-else` is impossible.
 * `IfB` - Without `ifB` will not be available for the wrapper.
