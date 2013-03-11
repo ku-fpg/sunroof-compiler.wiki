@@ -18,7 +18,7 @@ This is a list of all major types and functions in Sunroof.
 
 ## Concurrency
 
- * `JSRef` - `MVar` in Javascript
+ * `JSRef` - `MVar` in Javascript or is it `IORef`? It can be used for both purposes.
  * `JSChan` - `Chan` in Javascript
 
 # Classes
