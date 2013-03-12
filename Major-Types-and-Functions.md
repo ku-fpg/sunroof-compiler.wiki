@@ -19,7 +19,7 @@ This is a list of all major types and functions in Sunroof.
 
 ## Concurrency
 
- * `MISSING` - `MVar` in Javascript
+ * `JSMVar` - `MVar` in Javascript
  * `JSChan` - `Chan` in Javascript
 
 # Classes
