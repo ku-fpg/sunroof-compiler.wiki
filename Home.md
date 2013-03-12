@@ -8,4 +8,5 @@ Welcome to the sunroof wiki!
 ## Help for developers
 
 * [[Checkin Policy]]
+* [[Naming Conventions]]
 * [[JSObject Wrapper Types]]
