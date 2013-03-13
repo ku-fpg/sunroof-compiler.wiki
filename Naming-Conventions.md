@@ -35,7 +35,8 @@ When providing bindings for Javascript APIs use the following naming conventions
   _Example_: `document` becomes `document :: JSObject`
 
 * **Group Arguments**: Methods in Javascript may take many arguments. If there is a 
-  logical way to group them (e.g. coordinates as a tuple) do so.
+  logical way to group them (e.g. coordinates as a tuple) do so. This will improve the 
+  usability of the API.
   
   _Example_: `fillText(t,x,y)` becomes `fillText :: JSString -> (JSNumber, JSNumber) -> JS t ()` (example from [Canvas API](http://www.w3schools.com/tags/canvas_filltext.asp))
 
