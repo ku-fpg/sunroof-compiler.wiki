@@ -14,5 +14,5 @@ Node.js:
 
 Continuations:  
 
-  * [http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.72.8645&rep=rep1&type=pdf](A Monadic Framework for Delimited Continuations)
+  * [A Monadic Framework for Delimited Continuations](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.72.8645&rep=rep1&type=pdf])
 
