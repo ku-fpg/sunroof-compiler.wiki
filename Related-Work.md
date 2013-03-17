@@ -11,3 +11,8 @@ Other Javascript compilers
 Node.js:
  * nodejs.org
  * http://www.youtube.com/watch?v=jo_B4LTHi3I
+
+Continuations:  
+
+  * [http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.72.8645&rep=rep1&type=pdf](A Monadic Framework for Delimited Continuations)
+
