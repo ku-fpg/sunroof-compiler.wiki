@@ -16,3 +16,6 @@ Continuations:
 
   * [A Monadic Framework for Delimited Continuations](http://citeseerx.ist.psu.edu/viewdoc/download?doi=10.1.1.72.8645&rep=rep1&type=pdf)
 
+Emulating Concurrency:
+ Koen's poor mans, and Harrisons Cheap Threads, the Free Monad (which turns out to be the Continuation monad with a a parameter).
+
