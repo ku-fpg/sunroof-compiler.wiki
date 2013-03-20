@@ -4,7 +4,6 @@ It is sometimes useful to introduce wrapper types (e.g. `JSDate`, `JSCanvas`) ar
 * `BooleanOf` - Without this binding using the type inside `if-then-else` is impossible.
 * `IfB` - Without `ifB` will not be available for the wrapper.
 * `EqB` - This should be implemented with reference equality to be consistent with Javascript. This also means it is always possible to implement this class.
-* `SunroofValue` - To ensure that combinators like `array` that provide a interface for Haskell and Sunroof values at the same time will work with your new type. You should at least give the identity instance.
 
 ## Example
 
@@ -19,10 +18,6 @@ instance Show JSWrapper where
 instance Sunroof JSWrapper where
   box = JSWrapper . box
   unbox (JSWrapper o) = unbox o
-
-instance SunroofValue JSWrapper where
-  type ValueOf JSWrapper = JSWrapper
-  js = id
 
 type instance BooleanOf JSWrapper = JSBool
 
@@ -40,7 +35,7 @@ This requires the following imports and language extensions:
 {-# LANGUAGE TypeFamilies #-}
 
 import Data.Boolean ( BooleanOf, IfB(..), EqB(..) )
-import Language.Sunroof.Classes ( Sunroof(..), SunroofValue(..) )
+import Language.Sunroof.Classes ( Sunroof(..) )
 import Language.Sunroof.JS.Bool ( JSBool, jsIfB )
 import Language.Sunroof.JS.Object ( JSObject )
 ```
