@@ -12,15 +12,19 @@ Here an example implemention for the not existing type `JSWrapper`. It is advise
 ```haskell
 newtype JSWrapper = JSWrapper JSObject
 
+-- | Show the Javascript.
 instance Show JSWrapper where
   show (JSWrapper o) = show o
 
+-- | First-class values in Javascript.
 instance Sunroof JSWrapper where
   box = JSWrapper . box
   unbox (JSWrapper o) = unbox o
 
+-- | Associated boolean is 'JSBool'.
 type instance BooleanOf JSWrapper = JSBool
 
+-- | Can be returned in branches.
 instance IfB JSWrapper where
   ifB = jsIfB
 
