@@ -11,9 +11,21 @@ be printed there. Synchronous calls with a result value
 are sent through `syncJS`, while asynchronous calls without
 a return value are sent with `asyncJS`.
 
-Sources can be found [here](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/browser-info/Main.hs).
+ * _Keywords_: server, synchronous, asynchronous
+ * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/browser-info/Main.hs).
 
+## canvas
 
+The canvas examples demonstrates how to use the canvas API
+and how concurrency abstractions like `JSChan` can be used.
+It first sets up an event handler for clicks. Every time a click
+occurs an object is added to a channel. Then each painting
+examples is executed synchronous. It paints itself to the
+screen and then waits for an object in the channel. Like this
+on each click a new example is shown.
+
+ * _Keywords_: server, event, channel, canvas
+ * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/canvas/Main.hs).
 
 
 
