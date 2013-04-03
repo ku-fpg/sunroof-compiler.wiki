@@ -227,7 +227,19 @@ The examples provided here are collected in [this file][ExamplesSrcPart01].
 
 ## Part 2: Threading Models
 
-TODO
+As mentioned before Sunroof supports two threading models. The first
+type parameter of `JS` indicates which threading model is used. `A`
+stands for the atomic and `B` stands for the blocking model.
+
+In the atomic model threading is handeled as in JavaScript. There is
+only one thread and callbacks are executed as soon as that thread
+finishes its computation or an event occurs. It called atomic, because
+the computation can not be interrupted or blocked. You can use the short-hand
+`JSA` to indicate the type of atomic computations.
+
+The blocking model enables you to use Haskell concurrency patterns in JavaScript.
+Sunroof offers the types `JSMVar` and `JSChan` for this purpose. They behave 
+like `MVar` and `Chan` in Haskell an suspend execution if needed.
 
 ## Part 3: Server Applications
 
