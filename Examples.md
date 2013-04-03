@@ -14,6 +14,7 @@ are sent through `syncJS`, while asynchronous calls without
 a return value are sent with `asyncJS`.
 
  * _Keywords_: server, synchronous, asynchronous, communication;
+ * _Functions_: `syncJS`, `asyncJS`, `sunroofServer`, `evaluate`, `attr`, `document`;
  * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/browser-info/Main.hs)
 
 ## canvas
@@ -31,6 +32,7 @@ examples is infinite and just starts over after all examples
 have been shown.
 
  * _Keywords_: server, events, channels, canvas;
+ * _Functions_: `forkJS`, `readChan`, `writeChan`, `#`, `on`, `getContext`, `JSCanvas`, `JSChan`;
  * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/canvas/Main.hs)
 
 ## clock
@@ -43,11 +45,23 @@ how functions can be used to prevent the repetition of JavaScript code. There
 are also many examples of math and branches in Sunroof.
 
  * _Keywords_: stand-alone, self-contained, compiler, canvas, functions, math, time;
+ * _Functions_: `sunroofCompileJS`, `function`, `ifB`, `$$`, `#`, `setInterval`, `newDate`, `mod`, `JSCanvas`;
  * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/clock/Main.hs)
 
 ## fib
 
 ![fib example](https://github.com/ku-fpg/sunroof-compiler/wiki/pictures/example-sunroof-fib.png)
+
+The fibonacci examples presents a small application that can modify the input 
+value of the fibonacci function through different controls and displays the result.
+It shows how a recursive function like fibonacci can be implemented unsing `fixJS`.
+Also it gives a more sophisticated examples of event handling in JavaScript. The 
+different events of all the controls are written to a `JSChan`. The main
+"thread" waits for new events in that queue and properly updates the user interface.
+
+ * _Keywords_: server, events, channels, recursion, math, jquery, gui;
+ * _Functions_: `fixJS`, `liftJS`, `jQuery`, `new`, `:=`, `#`, `on`, `cast`, `invoke`, `loop`;
+ * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/fib/Main.hs)
 
 ## unit
 
