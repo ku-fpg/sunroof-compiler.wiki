@@ -1,5 +1,4 @@
 
-# Part 1: Introduction to Sunroof
 
 This is supposed to be a quick and dirty tutorial to 
 give you a feeling for what can be done with Sunroof and where
@@ -9,7 +8,7 @@ look at [the sources][SunroofSource] and generate the documentation from them.
 If you want to dive into code right away [the Sunroof examples][SunroofExamples] 
 are also a good starting point to see how Sunroof can be used.
 
-## Installation and Setup
+## Part 1: Introduction to Sunroof
 
 To install Sunroof you have to check out [a few packages from GitHub][SunroofReadme].
 Please, look into the provided readme to find further instruction.
@@ -17,7 +16,7 @@ It will be up to date.
 
 Lets look at expressions in Sunroof first and then move on to monadic statements.
 
-## Expressions: Basic building blocks
+### Expressions: Basic building blocks
 
 All types in Sunroof that represent a JavaScript value and therefore
 can form expressions in JavaScript implement the class `Sunroof`.
@@ -107,7 +106,7 @@ can use the `!` operator together with the combinators `index` or `label`.
 
 Now lets move on to statements!
 
-## Statements: Sequential code
+### Statements: Sequential code
 
 Sunroof provides a deep embedding of JavaScript into Haskell.
 All code written is structured in a monad to capture its sequential 
@@ -200,7 +199,7 @@ draw a square with the `fillRect` method.
 module. `getContext` and `fillRect` are part of the HTML5 canvas API which is
 provided through `Language.Sunroof.JS.Canvas`.
 
-## The Compiler
+### The Compiler
 
 To compile your `JS` monad you can use the `sunroofCompileJS` 
 function.
@@ -220,11 +219,11 @@ package.
 
 The examples provided here are collected in [this file][ExamplesSrcPart01].
 
-# Part 2: Threading Models
+## Part 2: Threading Models
 
 TODO
 
-# Part 3: Server Applications
+## Part 3: Server Applications
 
 If you are interested in writing more complex application that require 
 communication between client and server you should look into the 
@@ -241,4 +240,4 @@ TODO
 [SunroofSource]: https://github.com/ku-fpg/sunroof-compiler "Sunroof sources on GitHub"
 [SunroofExamples]: https://github.com/ku-fpg/sunroof-compiler/wiki/Examples "The Sunroof examples"
 [ExamplesSrcPart01]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart01.hs "Part 1 examples"
-[SunroofReadme]: https://github.com/ku-fpg/sunroof/blob/master/README.md "Sunroof README on GitHub"
+[SunroofReadme]: https://github.com/ku-fpg/sunroof-compiler/blob/master/README.md "Sunroof README on GitHub"
