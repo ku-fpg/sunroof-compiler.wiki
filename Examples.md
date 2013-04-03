@@ -11,8 +11,8 @@ be printed there. Synchronous calls with a result value
 are sent through `syncJS`, while asynchronous calls without
 a return value are sent with `asyncJS`.
 
- * _Keywords_: server, synchronous, asynchronous
- * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/browser-info/Main.hs).
+ * _Keywords_: server, synchronous, asynchronous, communication;
+ * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/browser-info/Main.hs)
 
 ## canvas
 
@@ -26,9 +26,17 @@ on each click a new example is shown. Note that the list of
 examples is infinite and just starts over after all examples
 have been shown.
 
- * _Keywords_: server, event, channel, canvas
- * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/canvas/Main.hs).
+ * _Keywords_: server, events, channels, canvas;
+ * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/canvas/Main.hs)
 
+## clock
 
+The clock example shows how self-contained JavaScript code can be generated. 
+It renders a clock using the canvas and date bindings. Besides that it shows 
+how functions can be used to prevent the repetition of JavaScript code. There
+are also many examples of math and branches in Sunroof.
+
+ * _Keywords_: stand-alone, self-contained, compiler, canvas, functions, math, time;
+ * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/clock/Main.hs)
 
 [sunroof-server]: https://github.com/ku-fpg/sunroof-server
