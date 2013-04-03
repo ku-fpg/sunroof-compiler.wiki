@@ -11,8 +11,8 @@ Here an overview of the tutorial:
      * [Expressions: Basic building blocks](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#expressions-basic-building-blocks)
      * [Statements: Sequential code](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#statements-sequential-code)
      * [The Compiler](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#the-compiler)
-  * [Part 2: Server Applications](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-2-server-applications)
-  * [Part 3: Threading Models](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-3-threading-models)
+ * [Part 2: Server Applications](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-2-server-applications)
+ * [Part 3: Threading Models](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-3-threading-models)
 
 
 ## Part 1: Introduction to Sunroof
