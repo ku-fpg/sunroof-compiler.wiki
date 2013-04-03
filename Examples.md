@@ -22,7 +22,9 @@ It first sets up an event handler for clicks. Every time a click
 occurs an object is added to a channel. Then each painting
 examples is executed synchronous. It paints itself to the
 screen and then waits for an object in the channel. Like this
-on each click a new example is shown.
+on each click a new example is shown. Note that the list of 
+examples is infinite and just starts over after all examples
+have been shown.
 
  * _Keywords_: server, event, channel, canvas
  * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/canvas/Main.hs).
