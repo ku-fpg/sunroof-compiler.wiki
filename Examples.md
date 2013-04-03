@@ -2,6 +2,8 @@ There are a few example applications provided with Sunroof.
 
 ## browser-info
 
+![browser-info example](https://github.com/ku-fpg/sunroof-compiler/wiki/pictures/example-sunroof-browser-info.png)
+
 The browser info examples demonstrates how you 
 can use the [server][sunroof-server] to send remote
 JavaScript calls to the client and receive their
@@ -15,6 +17,8 @@ a return value are sent with `asyncJS`.
  * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/browser-info/Main.hs)
 
 ## canvas
+
+![canvas example](https://github.com/ku-fpg/sunroof-compiler/wiki/pictures/example-sunroof-canvas.png)
 
 The canvas examples demonstrates how to use the canvas API
 and how concurrency abstractions like `JSChan` can be used.
@@ -31,6 +35,8 @@ have been shown.
 
 ## clock
 
+![clock example](https://github.com/ku-fpg/sunroof-compiler/wiki/pictures/example-sunroof-clock.png)
+
 The clock example shows how self-contained JavaScript code can be generated. 
 It renders a clock using the canvas and date bindings. Besides that it shows 
 how functions can be used to prevent the repetition of JavaScript code. There
@@ -38,5 +44,13 @@ are also many examples of math and branches in Sunroof.
 
  * _Keywords_: stand-alone, self-contained, compiler, canvas, functions, math, time;
  * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/clock/Main.hs)
+
+## fib
+
+![fib example](https://github.com/ku-fpg/sunroof-compiler/wiki/pictures/example-sunroof-fib.png)
+
+## unit
+
+![unit example](https://github.com/ku-fpg/sunroof-compiler/wiki/pictures/example-sunroof-unit.png)
 
 [sunroof-server]: https://github.com/ku-fpg/sunroof-server
