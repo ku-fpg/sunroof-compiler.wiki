@@ -11,8 +11,9 @@ Here an overview of the tutorial:
      * [Expressions: Basic building blocks](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#expressions-basic-building-blocks)
      * [Statements: Sequential code](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#statements-sequential-code)
      * [The Compiler](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#the-compiler)
- * [Part 2: Threading Models](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-2-threading-models)
- * [Part 3: Server Applications](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-3-server-applications)
+  * [Part 2: Server Applications](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-2-server-applications)
+  * [Part 3: Threading Models](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-3-threading-models)
+
 
 ## Part 1: Introduction to Sunroof
 
@@ -225,7 +226,16 @@ package.
 
 The examples provided here are collected in [this file][ExamplesSrcPart01].
 
-## Part 2: Threading Models
+## Part 2: Server Applications
+
+If you are interested in writing more complex application that require 
+communication between client and server you should look into the 
+`Language.Sunroof.KansasComet` package. It provides ready to use 
+infrastructure for setting up a Kansas Comet server and communicating
+with the browser. This makes it possible to interleave Haskell and JavaScript
+computations as needed.
+
+## Part 3: Threading Models
 
 As mentioned before Sunroof supports two threading models. The first
 type parameter of `JS` indicates which threading model is used. `A`
@@ -240,15 +250,6 @@ the computation can not be interrupted or blocked. You can use the short-hand
 The blocking model enables you to use Haskell concurrency patterns in JavaScript.
 Sunroof offers the types `JSMVar` and `JSChan` for this purpose. They behave 
 like `MVar` and `Chan` in Haskell an suspend execution if needed.
-
-## Part 3: Server Applications
-
-If you are interested in writing more complex application that require 
-communication between client and server you should look into the 
-`Language.Sunroof.KansasComet` package. It provides ready to use 
-infrastructure for setting up a Kansas Comet server and communicating
-with the browser. This makes it possible to interleave Haskell and JavaScript
-computations as needed.
 
 TODO
 
