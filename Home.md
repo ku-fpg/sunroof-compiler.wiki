@@ -2,6 +2,8 @@ Welcome to the sunroof wiki!
 
 ## General Information
 
+* [[Tutorial]]
+* [[Examples]]
 * [[Major Types and Functions]]
 * [[Related Work]]
 
