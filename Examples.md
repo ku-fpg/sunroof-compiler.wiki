@@ -1,4 +1,4 @@
-There are a few example applications provided with Sunroof.
+There are a few example applications provided by [the sunroof-examples package][sunroof-examples].
 
 ## browser-info
 
@@ -83,3 +83,4 @@ and also measures performance.
 
 
 [sunroof-server]: https://github.com/ku-fpg/sunroof-server
+[sunroof-examples]: https://github.com/ku-fpg/sunroof-examples
