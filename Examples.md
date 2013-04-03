@@ -67,4 +67,14 @@ different events of all the controls are written to a `JSChan`. The main
 
 ![unit example](https://github.com/ku-fpg/sunroof-compiler/wiki/pictures/example-sunroof-unit.png)
 
+The unit test example runs the Sunroof QuickCheck tests. It displays the results 
+and also measures performance.
+
+ * _Keywords_: test, unit-test, quickcheck, concurrency, synchronous, asynchronous, server, communication;
+ * _Functions_: `syncJS`, `asyncJS`, `threadDelay`, `js`, `JSChan`, `JSMVar`, `JSRef`;
+ * [Sources](https://github.com/ku-fpg/sunroof-examples/blob/master/examples/unit/Main.hs)
+
+
+
+
 [sunroof-server]: https://github.com/ku-fpg/sunroof-server
