@@ -1,5 +1,4 @@
 
-
 This is supposed to be a quick and dirty tutorial to 
 give you a feeling for what can be done with Sunroof and where
 to look to get started. If you need more detailed information 
@@ -7,6 +6,14 @@ look at [the sources][SunroofSource] and generate the documentation from them.
 
 If you want to dive into code right away [the Sunroof examples][SunroofExamples] 
 are also a good starting point to see how Sunroof can be used.
+
+Here an overview of the tutorial:
+ * [Part 1: Introduction to Sunroof](#part-1-introduction-to-sunroof)
+     * [Expressions: Basic building blocks](#expressions-basic-building-blocks)
+     * [Statements: Sequential code](#statements-sequential-code)
+     * [The Compiler](#the-compiler)
+ * [Part 2: Threading Models](#part-2-threading-models)
+ * [Part 3: Server Applications](#part-3-server-applications)
 
 ## Part 1: Introduction to Sunroof
 
