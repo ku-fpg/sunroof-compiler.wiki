@@ -1,6 +1,3 @@
-
-# Part 1: Introduction to Sunroof
-
 This is supposed to be a quick and dirty tutorial to 
 give you a feeling for what can be done with Sunroof and where
 to look to get started. If you need more detailed information 
@@ -9,7 +6,16 @@ look at [the sources][SunroofSource] and generate the documentation from them.
 If you want to dive into code right away [the Sunroof examples][SunroofExamples] 
 are also a good starting point to see how Sunroof can be used.
 
-## Installation and Setup
+Here an overview of the tutorial:
+ * [Part 1: Introduction to Sunroof](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-1-introduction-to-sunroof)
+     * [Expressions: Basic building blocks](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#expressions-basic-building-blocks)
+     * [Statements: Sequential code](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#statements-sequential-code)
+     * [The Compiler](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#the-compiler)
+ * [Part 2: Server Applications](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-2-server-applications)
+ * [Part 3: Threading Models](https://github.com/ku-fpg/sunroof-compiler/wiki/Tutorial#part-3-threading-models)
+
+
+## Part 1: Introduction to Sunroof
 
 To install Sunroof you have to check out [a few packages from GitHub][SunroofReadme].
 Please, look into the provided readme to find further instruction.
@@ -17,22 +23,26 @@ It will be up to date.
 
 Lets look at expressions in Sunroof first and then move on to monadic statements.
 
-## Expressions: Basic building blocks
+### Expressions: Basic building blocks
 
 All types in Sunroof that represent a JavaScript value and therefore
 can form expressions in JavaScript implement the class `Sunroof`.
 Everything in this section works when importing the following packages:
 
-    import Data.Default     -- Provides defaults for value
-    import Data.Monoid      -- Monoids are important for strings
-    import Data.Boolean     -- Overloaded booleans
-    import Language.Sunroof -- All Sunroof functionality
+```haskell
+import Data.Default     -- Provides defaults for value
+import Data.Monoid      -- Monoids are important for strings
+import Data.Boolean     -- Overloaded booleans
+import Language.Sunroof -- All Sunroof functionality
+```
 
 If you want to play around with the compiler you can use this 
 function to compile your expressions directly:
 
-    test :: (Sunroof a) => a -> IO ()
-    test o = sunroofCompileJS def "main" (return o) >>= putStrLn
+```haskell
+test :: (Sunroof a) => a -> IO ()
+test o = sunroofCompileJS def "main" (return o) >>= putStrLn
+```
 
 Lets look at the basic types that are provided. First of all there
 is unit. It can be thought of as an equivalent of void or `null`
@@ -47,13 +57,17 @@ usually you can just append a star (`*`) for the overloaded version.
 The overloaded version of a function can be found by appending `B`
 to its name.
 
-    ifB (true &&* false) (notB false) (false ||* true) :: JSBool
+```haskell
+ifB (true &&* false) (notB false) (false ||* true) :: JSBool
+```
 
 The type `JSNumber` represents JavaScript numbers. They can be thought 
 of as `Double` values. Thanks to the generality of the `Num` class 
 numeric expressions can be written as usual.
 
-    (3 + 4) * 5 :: JSNumber
+```haskell
+(3 + 4) * 5 :: JSNumber
+```
 
 Following the naming scheme mentioned above there are 
 also overloadings of the operators `==`, `/=`, `<` and `>` 
@@ -62,17 +76,23 @@ a star to use them.
 
 Lets look at an example for all this in Haskell:
 
-    (x - 5 >= -10 && x * 2 <= 10) && (x /= 0 || not (y + 3 == x)) :: Bool
+```haskell
+(x - 5 >= -10 && x * 2 <= 10) && (x /= 0 || not (y + 3 == x)) :: Bool
+```
 
 How would this look as a JavaScript expression in Sunroof?
 
-    (x - 5 >=* -10 &&* x * 2 <=* 10) &&* (x /=* 0 ||* notB (y + 3 ==* x)) :: JSBool
+```haskell
+(x - 5 >=* -10 &&* x * 2 <=* 10) &&* (x /=* 0 ||* notB (y + 3 ==* x)) :: JSBool
+```
 
 What other types are there? `JSString` represents strings.
 We did not overload operators like `++`, but `JSString` is a
 instance of `Monoid`, therefore you can just use `<>` instead.
 
-    "Your name is " <> name
+```haskell
+"Your name is " <> name
+```
 
 In case you are wondering how we can use a Haskell string literal here:
 To do that you need to activate the GHC language extension `OverloadedStrings`.
@@ -83,7 +103,9 @@ There also is `JSArray a` which can roughly be thought of an equivalent
 to `[a]`. You can create
 your own array instances from lists using the `array` combinator.
 
-    array [0 .. 5 :: Int]
+```haskell
+array [0 .. 5 :: Int]
+```
 
 This seems nice and type safe, does it not? 
 But JavaScript does not hava static typing you might say. 
@@ -91,7 +113,9 @@ Of course, you are right. In case you really need to convert types
 into each other Sunroof provides the `cast` function which can 
 convert any Sunroof type into another one.
 
-    cast :: (Sunroof a, Sunroof b) => a -> b
+```haskell
+cast :: (Sunroof a, Sunroof b) => a -> b
+```
 
 You will also encounter `JSObject`. There is no direct equivalent
 to this type in Haskell. The closest you can get is `Sunroof a => Map String a`.
@@ -102,12 +126,14 @@ you will often encounter `JSObject`.
 To access the attributes of an object or entries of an array you
 can use the `!` operator together with the combinators `index` or `label`.
 
-    arr ! index 0
-    obj ! label "name"
+```haskell
+arr ! index 0
+obj ! label "name"
+```
 
 Now lets move on to statements!
 
-## Statements: Sequential code
+### Statements: Sequential code
 
 Sunroof provides a deep embedding of JavaScript into Haskell.
 All code written is structured in a monad to capture its sequential 
@@ -125,31 +151,31 @@ instead of `JS t a`.
 
 To compile the following examples you can use the following function:
 
-~~~
+```haskell
 testJS :: JSA () -> IO ()
 testJS o = sunroofCompileJS def "main" o >>= putStrLn
-~~~
+```
 
 To get started with the `JS` monad lets look at a small example:
 
-~~~
+```haskell
 askName :: JSA ()
 askName = do
       name <- prompt "What is your name?" ""
       alert $ "Your name is " <> cast name <> "!"
-~~~
+```
 
 This look pretty close to what you would write in JavaScript, right?
 It actually translates into something pretty similar to what you would expect:
 
-~~~
+```haskell
 var main = (function() {
   var v0 = prompt("What is your name?","");
   var c2 = v0+"!";
   var c3 = "Your name is "+c2;
   alert(c3);
 })();
-~~~
+```
 
 All statements are wrapped into the local scope of a function. This
 protects the global JavaScript namespace from being polluted with all the 
@@ -170,23 +196,23 @@ module for convenience.
 Lets look at another example. This time we also want to call methods from a object, instead of
 just calling top level functions:
 
-~~~
+```haskell
 drawBox :: JSA ()
 drawBox = do
       canvas <- document # getElementById "canvas"
       context <- canvas # getContext "2d"
       context # fillRect (10, 10) (100, 100)
-~~~
+```
 
 It results in the following code:
 
-~~~
+```haskell
 var main = (function() {
   var v0 = document.getElementById("canvas");
   var v1 = v0.getContext("2d");
   v1.fillRect(10,10,100,100);
 })();
-~~~
+```
 
 The `#`-operator is analog to the `.`-operator, because we do not want to 
 get in conflict with function composition.
@@ -200,12 +226,14 @@ draw a square with the `fillRect` method.
 module. `getContext` and `fillRect` are part of the HTML5 canvas API which is
 provided through `Language.Sunroof.JS.Canvas`.
 
-## The Compiler
+### The Compiler
 
 To compile your `JS` monad you can use the `sunroofCompileJS` 
 function.
 
-    compileSunroofJS def "main" example
+```haskell
+compileSunroofJS def "main" example
+```
 
 The first parameter contains the compiler options. Just
 use the options provided by `def` (from `Data.Default`) to get started.
@@ -220,18 +248,57 @@ package.
 
 The examples provided here are collected in [this file][ExamplesSrcPart01].
 
-# Part 2: Threading Models
-
-TODO
-
-# Part 3: Server Applications
+## Part 2: Server Applications
 
 If you are interested in writing more complex application that require 
 communication between client and server you should look into the 
-`Language.Sunroof.KansasComet` package. It provides ready to use 
+[`sunroof-server`][SunroofServer] package. It provides ready to use 
 infrastructure for setting up a Kansas Comet server and communicating
 with the browser. This makes it possible to interleave Haskell and JavaScript
 computations as needed.
+
+Lets look at an example of its usage.
+
+```haskell
+main :: IO ()
+main = sunroofServer def $ \eng -> do
+         name <- syncJS eng $ do
+                   jsName <- prompt "Your name, please?" ""
+                   return (cast jsName :: JSString)
+         let s = "Your name is: " ++ name
+         asyncJS eng $ alert (string s) 
+```
+
+What does this code do? First of all it starts a Sunroof webserver using
+the function `sunroofServer`:
+
+```haskell
+sunroofServer :: SunroofServerOptions -> SunroofApp -> IO ()
+```
+
+As mentioned before we are using the default options (`def`) 
+for the `SunroofServerOptions`. By default it will be available
+under `localhost:3000`. It will load the page `index.html` and 
+will forward all files in the folders `css/`, `js/` and `img/`.
+`SunroofApp` is just a synonym for `SunroofEngine -> IO ()`. So this is your 
+actual application code that shall be run by the server when a page is requested.
+
+
+## Part 3: Threading Models
+
+As mentioned before Sunroof supports two threading models. The first
+type parameter of `JS` indicates which threading model is used. `A`
+stands for the atomic and `B` stands for the blocking model.
+
+In the atomic model threading is handeled as in JavaScript. There is
+only one thread and callbacks are executed as soon as that thread
+finishes its computation or an event occurs. It called atomic, because
+the computation can not be interrupted or blocked. You can use the short-hand
+`JSA` to indicate the type of atomic computations.
+
+The blocking model enables you to use Haskell concurrency patterns in JavaScript.
+Sunroof offers the types `JSMVar` and `JSChan` for this purpose. They behave 
+like `MVar` and `Chan` in Haskell an suspend execution if needed.
 
 TODO
 
@@ -241,4 +308,5 @@ TODO
 [SunroofSource]: https://github.com/ku-fpg/sunroof-compiler "Sunroof sources on GitHub"
 [SunroofExamples]: https://github.com/ku-fpg/sunroof-compiler/wiki/Examples "The Sunroof examples"
 [ExamplesSrcPart01]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart01.hs "Part 1 examples"
-[SunroofReadme]: https://github.com/ku-fpg/sunroof/blob/master/README.md "Sunroof README on GitHub"
+[SunroofReadme]: https://github.com/ku-fpg/sunroof-compiler/blob/master/README.md "Sunroof README on GitHub"
+[SunroofServer]: https://github.com/ku-fpg/sunroof-server "The Sunroof server"
