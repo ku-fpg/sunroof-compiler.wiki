@@ -323,7 +323,7 @@ process it as we like. In this case we just append it to a nice greeting message
 let s = "Your name is: " ++ name
 ```
 
-Note that we are using the actual `++`-operator ony defined for Haskell lists instead of the absract monoid `<>`-operator. At last we want to greet the user with his name.
+Note that we are using the actual `++`-operator only defined for Haskell lists instead of the abstract monoid `<>`-operator. At last we want to greet the user with his name.
 
 ```haskell
 asyncJS eng $ alert (string s) 
@@ -340,7 +340,7 @@ asyncJS :: SunroofEngine -> JS t () -> IO ()
 From this point you can just play around with the server and create some awesome Haskell-JavaScript-hybrid applications. For further information on the server and its functionality look at the 
 [documentation on Hackage][SunroofServerHackage] or [read the sources directly][SunroofServer].
 
-Here some hints what you might want to take a look at in the server package:
+Here some hints what you might want to look at in the server package:
 
  * `rsyncJS` - Is a useful function if you want to precompile JavaScript in the browser and just need a reference to its result. It is especially useful in when handling functions.
  * `Downlink` & `Uplink` - Provide a utility to send arbitrary data to the browser or receive data from the browser. They are one way channels for communication and allow an abstraction over `syncJS` and `asyncJS`. Both of them can block when reading from them, which also makes them valuable as a synchronization mechanism.
