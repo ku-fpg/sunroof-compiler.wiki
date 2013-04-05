@@ -278,10 +278,40 @@ sunroofServer :: SunroofServerOptions -> SunroofApp -> IO ()
 
 As mentioned before we are using the default options (`def`) 
 for the `SunroofServerOptions`. By default it will be available
-under `localhost:3000`. It will load the page `index.html` and 
+under `localhost:3000`. It will load the page 
+[`index.html`](https://github.com/ku-fpg/sunroof-compiler/wiki/src/index.html) and 
 will forward all files in the folders `css/`, `js/` and `img/`.
+It requires a copy of [jQuery](http://jquery.com/) ([local copy](https://github.com/ku-fpg/sunroof-compiler/wiki/src/js/jquery.js))
+and [jQuery JSON](https://code.google.com/p/jquery-json/) ([local copy](https://github.com/ku-fpg/sunroof-compiler/wiki/src/js/jquery-json.js))
+to work.
 `SunroofApp` is just a synonym for `SunroofEngine -> IO ()`. So this is your 
-actual application code that shall be run by the server when a page is requested.
+actual application code that will be run by the server when a page is requested.
+The `SunroofEngine` parameter provides information about the connection that is needed 
+in most of the server functions.
+
+Lets look at the first three lines adn figure what they are doing:
+
+```haskell
+name <- syncJS eng $ do
+          jsName <- prompt "Your name, please?" ""
+          return (cast jsName :: JSString)
+```
+
+`syncJS` is a server command to synchronously execute a chunk of JavaScript in the 
+browser we are currently communicating with. The result of this that JavaScript
+is then transferred back to the server and mapped to a Haskell version of that 
+value.
+
+So what we are actually doing here is displaying a `prompt` to the visitor
+of the website and sending the entered string back to the server for further
+processing. The `cast` is necessary, because `prompt` returns a `JSObject`.
+
+Of course, this process only works for a limited number of JavaScript result.
+See the instances of the `SunroofResult` type class for further information.
+
+```haskell
+syncJS :: (SunroofResult a) => SunroofEngine -> JS t a -> IO (ResultOf a)
+```
 
 
 ## Part 3: Threading Models
