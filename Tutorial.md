@@ -257,11 +257,32 @@ infrastructure for setting up a Kansas Comet server and communicating
 with the browser. This makes it possible to interleave Haskell and JavaScript
 computations as needed.
 
-As starting point you can use the function `sunroofServer`:
+Lets look at an example of its usage.
+
+```haskell
+main :: IO ()
+main = sunroofServer def $ \eng -> do
+         name <- syncJS eng $ do
+                   jsName <- prompt "Your name, please?" ""
+                   return (cast jsName :: JSString)
+         let s = "Your name is: " ++ name
+         asyncJS eng $ alert (string s) 
+```
+
+What does this code do? First of all it starts a Sunroof webserver using
+the function `sunroofServer`:
 
 ```haskell
 sunroofServer :: SunroofServerOptions -> SunroofApp -> IO ()
 ```
+
+As mentioned before we are using the default options (`def`) 
+for the `SunroofServerOptions`. By default it will be available
+under `localhost:3000`. It will load the page `index.html` and 
+will forward all files in the folders `css/`, `js/` and `img/`.
+`SunroofApp` is just a synonym for `SunroofEngine -> IO ()`. So this is your 
+actual application code that shall be run by the server when a page is requested.
+
 
 ## Part 3: Threading Models
 
