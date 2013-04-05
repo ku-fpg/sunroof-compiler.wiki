@@ -302,17 +302,41 @@ browser we are currently communicating with. The result of this that JavaScript
 is then transferred back to the server and mapped to a Haskell version of that 
 value.
 
-So what we are actually doing here is displaying a `prompt` to the visitor
-of the website and sending the entered string back to the server for further
-processing. The `cast` is necessary, because `prompt` returns a `JSObject`.
-
-Of course, this process only works for a limited number of JavaScript result.
-See the instances of the `SunroofResult` type class for further information.
-
 ```haskell
 syncJS :: (SunroofResult a) => SunroofEngine -> JS t a -> IO (ResultOf a)
 ```
 
+So what we are actually doing here is displaying a `prompt` to the visitor
+of the website and sending the entered string back to the server for further
+processing. The `cast` is necessary, because `prompt` returns a `JSObject`, 
+it might return `null`. But we decide to trust the user in this case.
+
+Notice that `syncJS` blocks the server process until the execution is finished.
+
+Of course, this process only works for a limited number of JavaScript result.
+See the instances of the `SunroofResult` type class for further information.
+
+Now that we have the name as a actual `String` value in Haskell we can 
+process it as we like. In this case we just append it to a nice greeting message.
+
+```haskell
+let s = "Your name is: " ++ name
+```
+
+At last we want to great the user by his name.
+
+```haskell
+asyncJS eng $ alert (string s) 
+```
+
+This time we use `asyncJS`.
+
+```haskell
+asyncJS :: SunroofEngine -> JS t () -> IO ()
+```
+
+It just executes the given JavaScript on the website and returns immediatly after 
+it was sent of. This is perfect when we don't care about the result of our JavaScript.
 
 ## Part 3: Threading Models
 
