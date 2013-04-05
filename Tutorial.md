@@ -342,7 +342,7 @@ From this point you can just play around with the server and create some awesome
 
 Here some hints what you might want to take a look at in the server package:
 
- * `rsyncJS` - Is a useful function if you want to precompile JavaScript in the browser and just need a reference to its result. It is especially useful in when handling functions.
+ * `rsyncJS` - Is a useful function if you want to precompile JavaScript in the browser and just need a reference to its result. It is especially useful when handling functions.
  * `Downlink` & `Uplink` - Provide a utility to send arbitrary data to the browser or receive data from the browser. They are one way channels for communication and allow an abstraction over `syncJS` and `asyncJS`. Both of them can block when reading from them, which also makes them valuable as a synchronization mechanism.
 
 The sources for this small example can be found in [this file][ExamplesSrcPart02].
