@@ -278,11 +278,74 @@ sunroofServer :: SunroofServerOptions -> SunroofApp -> IO ()
 
 As mentioned before we are using the default options (`def`) 
 for the `SunroofServerOptions`. By default it will be available
-under `localhost:3000`. It will load the page `index.html` and 
+under `localhost:3000`. It will load the page 
+[`index.html`](https://github.com/ku-fpg/sunroof-compiler/wiki/src/index.html) and 
 will forward all files in the folders `css/`, `js/` and `img/`.
+It requires a copy of [jQuery](http://jquery.com/) ([local copy](https://github.com/ku-fpg/sunroof-compiler/wiki/src/js/jquery.js))
+and [jQuery JSON](https://code.google.com/p/jquery-json/) ([local copy](https://github.com/ku-fpg/sunroof-compiler/wiki/src/js/jquery-json.js))
+to work.
 `SunroofApp` is just a synonym for `SunroofEngine -> IO ()`. So this is your 
-actual application code that shall be run by the server when a page is requested.
+actual application code that will be run by the server when a page is requested.
+The `SunroofEngine` parameter provides information about the connection that is needed 
+in most of the server functions.
 
+Lets look at the first three lines and figure what they are doing:
+
+```haskell
+name <- syncJS eng $ do
+          jsName <- prompt "Your name, please?" ""
+          return (cast jsName :: JSString)
+```
+
+`syncJS` is a server command to synchronously execute a chunk of JavaScript in the 
+browser we are currently communicating with. The result of that JavaScript
+is then transferred back to the server and mapped to a Haskell version of that 
+value.
+
+```haskell
+syncJS :: (SunroofResult a) => SunroofEngine -> JS t a -> IO (ResultOf a)
+```
+
+So what we are actually doing here is displaying a `prompt` to the visitor
+of the website and sending the entered string back to the server for further
+processing. The `cast` is necessary, because `prompt` returns a `JSObject`, 
+it might return `null`. But we decide to trust the user in this case.
+
+Notice that `syncJS` blocks the server process until the execution is finished.
+
+Of course, this process only works for a limited number of JavaScript result.
+See the instances of the `SunroofResult` type class for further information.
+
+Now that we have the name as a actual `String` value in Haskell we can 
+process it as we like. In this case we just append it to a nice greeting message.
+
+```haskell
+let s = "Your name is: " ++ name
+```
+
+Note that we are using the actual `++`-operator only defined for Haskell lists instead of the abstract monoid `<>`-operator. At last we want to greet the user with his name.
+
+```haskell
+asyncJS eng $ alert (string s) 
+```
+
+This time we use `asyncJS`.
+It just executes the given JavaScript on the website and returns immediatly after 
+it was sent off. This is perfect when we don't care about the result of our JavaScript.
+
+```haskell
+asyncJS :: SunroofEngine -> JS t () -> IO ()
+```
+
+From this point you can just play around with the server and create some awesome Haskell-JavaScript-hybrid applications. For further information on the server and its functionality look at the 
+[documentation on Hackage][SunroofServerHackage] or [read the sources directly][SunroofServer].
+
+Here some hints what you might want to look at in the server package:
+
+ * `rsyncJS` - Is a useful function if you want to precompile JavaScript in the browser and just need a reference to its result. It is especially useful in when handling functions.
+ * `Downlink` & `Uplink` - Provide a utility to send arbitrary data to the browser or receive data from the browser. They are one way channels for communication and allow an abstraction over `syncJS` and `asyncJS`. Both of them can block when reading from them, which also makes them valuable as a synchronization mechanism.
+
+The sources for this small example can be found in [this file][ExamplesSrcPart02].
 
 ## Part 3: Threading Models
 
@@ -308,5 +371,7 @@ TODO
 [SunroofSource]: https://github.com/ku-fpg/sunroof-compiler "Sunroof sources on GitHub"
 [SunroofExamples]: https://github.com/ku-fpg/sunroof-compiler/wiki/Examples "The Sunroof examples"
 [ExamplesSrcPart01]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart01.hs "Part 1 examples"
+[ExamplesSrcPart02]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart02.hs "Part 2 example"
 [SunroofReadme]: https://github.com/ku-fpg/sunroof-compiler/blob/master/README.md "Sunroof README on GitHub"
-[SunroofServer]: https://github.com/ku-fpg/sunroof-server "The Sunroof server"
+[SunroofServer]: https://github.com/ku-fpg/sunroof-server "The Sunroof server on GitHub"
+[SunroofServerHackage]: http://hackage.haskell.org/package/sunroof-server "sunroof-server package on Hackage"
