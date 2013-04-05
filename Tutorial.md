@@ -337,6 +337,15 @@ it was sent off. This is perfect when we don't care about the result of our Java
 asyncJS :: SunroofEngine -> JS t () -> IO ()
 ```
 
+From this point you can just play around with the server and create some awesome Haskell-JavaScript-hybrid applications. For further information on the server and its functionality look at the 
+[documentation on Hackage][SunroofServerHackage] or [read the sources directly][SunroofServer].
+
+Here some hints what you might want to take a look at in the server package:
+
+ * `rsyncJS` - Is a useful function if you want to precompile JavaScript in the browser and just need a reference to its result. It is especially useful in when handling functions.
+ * `Downlink` & `Uplink` - Provide a utility to send arbitrary data to the browser or receive data from the browser. They are one way channels for communication and allow an abstraction over `syncJS` and `asyncJS`. Both of them can block when reading from them, which also makes them valuable as a synchronization mechanism.
+
+The sources for this small example can be found in [this file][ExamplesSrcPart02].
 
 ## Part 3: Threading Models
 
@@ -362,5 +371,7 @@ TODO
 [SunroofSource]: https://github.com/ku-fpg/sunroof-compiler "Sunroof sources on GitHub"
 [SunroofExamples]: https://github.com/ku-fpg/sunroof-compiler/wiki/Examples "The Sunroof examples"
 [ExamplesSrcPart01]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart01.hs "Part 1 examples"
+[ExamplesSrcPart02]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart02.hs "Part 2 example"
 [SunroofReadme]: https://github.com/ku-fpg/sunroof-compiler/blob/master/README.md "Sunroof README on GitHub"
-[SunroofServer]: https://github.com/ku-fpg/sunroof-server "The Sunroof server"
+[SunroofServer]: https://github.com/ku-fpg/sunroof-server "The Sunroof server on GitHub"
+[SunroofServerHackage]: http://hackage.haskell.org/package/sunroof-server "sunroof-server package on Hackage"
