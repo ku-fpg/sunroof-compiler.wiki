@@ -289,7 +289,7 @@ actual application code that will be run by the server when a page is requested.
 The `SunroofEngine` parameter provides information about the connection that is needed 
 in most of the server functions.
 
-Lets look at the first three lines adn figure what they are doing:
+Lets look at the first three lines and figure what they are doing:
 
 ```haskell
 name <- syncJS eng $ do
@@ -298,7 +298,7 @@ name <- syncJS eng $ do
 ```
 
 `syncJS` is a server command to synchronously execute a chunk of JavaScript in the 
-browser we are currently communicating with. The result of this that JavaScript
+browser we are currently communicating with. The result of that JavaScript
 is then transferred back to the server and mapped to a Haskell version of that 
 value.
 
@@ -323,20 +323,20 @@ process it as we like. In this case we just append it to a nice greeting message
 let s = "Your name is: " ++ name
 ```
 
-At last we want to great the user by his name.
+Note that we are using the actual `++`-operator ony defined for Haskell lists instead of the absract monoid `<>`-operator. At last we want to greet the user with his name.
 
 ```haskell
 asyncJS eng $ alert (string s) 
 ```
 
 This time we use `asyncJS`.
+It just executes the given JavaScript on the website and returns immediatly after 
+it was sent off. This is perfect when we don't care about the result of our JavaScript.
 
 ```haskell
 asyncJS :: SunroofEngine -> JS t () -> IO ()
 ```
 
-It just executes the given JavaScript on the website and returns immediatly after 
-it was sent off. This is perfect when we don't care about the result of our JavaScript.
 
 ## Part 3: Threading Models
 
