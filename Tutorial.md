@@ -336,7 +336,7 @@ asyncJS :: SunroofEngine -> JS t () -> IO ()
 ```
 
 It just executes the given JavaScript on the website and returns immediatly after 
-it was sent of. This is perfect when we don't care about the result of our JavaScript.
+it was sent off. This is perfect when we don't care about the result of our JavaScript.
 
 ## Part 3: Threading Models
 
