@@ -376,7 +376,7 @@ concurrency abstractions. But how can we create multi threading in JavaScript?
 
 First of all JavaScript does not support real multi threading. But we
 can emulate cooperative multi threading (For the really tough people out there: 
-This is done through heavy use of continuations and function like 
+This is done through heavy use of continuations and the function  
 [`setTimeout`](http://www.w3schools.com/jsref/met_win_settimeout.asp)).
 
 The most basic functions Sunroof offers for this purpose are `forkJS`
@@ -389,7 +389,7 @@ yield :: JSB ()
 
 These functions do exactly what 
 [their counterparts in `IO`](http://hackage.haskell.org/packages/archive/base/latest/doc/html/Control-Concurrent.html) 
-do. `forkJS` create a new thread and `yield` suspends the current thread
+do. `forkJS` creates a new thread and `yield` suspends the current thread
 to give others a chance to run.
 
 Well known abstractions over concurrency in Haskell are 
@@ -397,7 +397,7 @@ Well known abstractions over concurrency in Haskell are
 [`Chan`](http://hackage.haskell.org/packages/archive/base/latest/doc/html/Control-Concurrent-Chan.html).
 Sunroof offers the types `JSMVar` and `JSChan` as equivalents 
 of those types in JavaScript. They behave 
-like `MVar` and `Chan` in Haskell and block execution if needed.
+like `MVar` and `Chan` in Haskell and suspend execution if needed.
 
 Lets look at a simple example. It shows how we can 
 interleave computations by using `JSMVar`.
@@ -428,7 +428,7 @@ The loop function has the following signature:
 loop :: Sunroof a => a -> (a -> JSB a) -> JSB ()
 ```
 
-If executes the given function repeatedly, feeding its result back in as input.
+It executes the given function repeatedly, feeding its result back in as input.
 One important thing to note is that after each call to the given function, 
 `loop` gives other threads a chance to run. As we do not have interesting 
 state to carry on we just pass unit around.
@@ -442,10 +442,10 @@ some point.
 
 When executed you will see the messages "A" and "B" interchangeably.
 So you can see how each `takeMVar` waits until there is a token to take
-and each `putMVar` waits until there is not token inside anymore.
+and each `putMVar` waits until there is no token inside anymore.
 
 Sometimes you need to use `JSA` code within `JSB`. In that case you can use 
-the function `liftJS` to lift the `JSA` into `JSB`. The other way around this
+the function `liftJS` to lift the `JSA` into `JSB`. The other way around that
 is not possible.
 
 This should be enough to get you started with `JSB`. 
