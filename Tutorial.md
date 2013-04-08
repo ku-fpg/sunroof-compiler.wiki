@@ -357,14 +357,101 @@ In the atomic model threading is handeled as in JavaScript. There is
 only one thread and callbacks are executed as soon as that thread
 finishes its computation or an event occurs. It is called atomic, because
 the computation can not be interrupted or blocked. You can use the short-hand
-`JSA` to indicate the type of atomic computations.
+`JSA` to indicate the type of atomic computations. In the previous
+two parts of the tutorial you also saw how to compile `JSA` code.
 
-The blocking model enables you to use Haskell concurrency patterns in JavaScript.
-Sunroof offers the types `JSMVar` and `JSChan` for this purpose. They behave 
-like `MVar` and `Chan` in Haskell and suspend execution if needed.
+In this part we look at the blocking model. 
+It enables you to use Haskell concurrency patterns in JavaScript.
+Computations in this threading model habe the type `JSB`.
 
-TODO
+To compile `JSB` code you can use the function `sunroofCompileJSB`.
+It has the same signature as `sunroofCompileJSA`:
 
+```haskell
+sunroofCompileJSB :: CompilerOpts -> String -> JS B () -> IO String
+```
+
+We promised that the blocking model enables us to use Haskell
+concurrency abstractions. But how can we create multi threading in JavaScript?
+
+First of all JavaScript does not support real multi threading. But we
+can emulate cooperative multi threading (For the really tough people out there: 
+This is done through heavy use of continuations and function like 
+[`setTimeout`](http://www.w3schools.com/jsref/met_win_settimeout.asp)).
+
+The most basic functions Sunroof offers for this purpose are `forkJS`
+and `yield`.
+
+```haskell
+forkJS :: SunroofThread t1 => JS t1 () -> JS t2 ()
+yield :: JSB ()
+```
+
+These functions do exactly what 
+[their counterparts in `IO`](http://hackage.haskell.org/packages/archive/base/latest/doc/html/Control-Concurrent.html) 
+do. `forkJS` create a new thread and `yield` suspends the current thread
+to give others a chance to run.
+
+Well known abstractions over concurrency in Haskell are 
+[`MVar`](http://hackage.haskell.org/packages/archive/base/latest/doc/html/Control-Concurrent-MVar.html) and 
+[`Chan`](http://hackage.haskell.org/packages/archive/base/latest/doc/html/Control-Concurrent-Chan.html).
+Sunroof offers the types `JSMVar` and `JSChan` as equivalents 
+of those types in JavaScript. They behave 
+like `MVar` and `Chan` in Haskell and block execution if needed.
+
+Lets look at a simple example. It shows how we can 
+interleave computations by using `JSMVar`.
+
+```haskell
+interleaveJS :: JS B ()
+interleaveJS = do
+  mvarA <- newMVar "A"
+  mvarB <- newEmptyMVar
+  forkJS $ loop () $ \() -> do
+    a <- takeMVar mvarA
+    alert a
+    putMVar "B" mvarB
+  forkJS $ loop () $ \() -> do 
+    b <- takeMVar mvarB
+    goOn <- confirm b
+    ifB goOn
+        (putMVar "A" mvarA)
+        (return ())
+```
+
+What is happening here? First of all we create two `JSMVar`s to pass
+a token from one thread to the other. Then we fork two threads.
+
+The loop function has the following signature:
+
+```haskell
+loop :: Sunroof a => a -> (a -> JSB a) -> JSB ()
+```
+
+If executes the given function repeatedly, feeding its result back in as input.
+One important thing to note is that after each call to the given function, 
+`loop` gives other threads a chance to run. As we do not have interesting 
+state to carry on we just pass unit around.
+
+So you can see that the first thread takes a token, alerts the user about
+it and then puts a token into the other `JSMVar`. The second thread then
+takes the token from the second `JSMVar`, also alerts the user and 
+puts a token back into the first `JSMVar`. The branch is just there 
+to give the user the possibility to stop the flood of popups at
+some point.
+
+When executed you will see the messages "A" and "B" interchangeably.
+So you can see how each `takeMVar` waits until there is a token to take
+and each `putMVar` waits until there is not token inside anymore.
+
+Sometimes you need to use `JSA` code within `JSB`. In that case you can use 
+the function `liftJS` to lift the `JSA` into `JSB`. The other way around this
+is not possible.
+
+This should be enough to get you started with `JSB`. 
+The sources for this small example can be found in [this file][ExamplesSrcPart03].
+
+Have fun with Sunroof!
 
 [SunroofBlogIntro]: http://www.ittc.ku.edu/csdlblog/?p=88 "Monad Reification in Haskell and the Sunroof JavaScript compiler"
 [BooleanPackage]: http://hackage.haskell.org/package/Boolean "Boolean package on Hackage"
@@ -372,6 +459,7 @@ TODO
 [SunroofExamples]: https://github.com/ku-fpg/sunroof-compiler/wiki/Examples "The Sunroof examples"
 [ExamplesSrcPart01]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart01.hs "Part 1 examples"
 [ExamplesSrcPart02]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart02.hs "Part 2 example"
+[ExamplesSrcPart03]: https://github.com/ku-fpg/sunroof-compiler/wiki/src/TutorialPart03.hs "Part 3 example"
 [SunroofReadme]: https://github.com/ku-fpg/sunroof-compiler/blob/master/README.md "Sunroof README on GitHub"
 [SunroofServer]: https://github.com/ku-fpg/sunroof-server "The Sunroof server on GitHub"
 [SunroofServerHackage]: http://hackage.haskell.org/package/sunroof-server "sunroof-server package on Hackage"
