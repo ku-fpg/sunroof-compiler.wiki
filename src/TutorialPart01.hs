@@ -9,7 +9,7 @@ import Language.Sunroof.JS.Browser
 import Language.Sunroof.JS.Canvas
 
 test :: (Sunroof a) => a -> IO ()
-test o = sunroofCompileJS def "main" (return o) >>= putStrLn
+test o = sunroofCompileJSA def "main" (return o) >>= putStrLn
 
 expr1 :: JSBool
 expr1 = ifB (true &&* false) (notB false) (false ||* true) :: JSBool
@@ -33,7 +33,7 @@ expr7 :: (Sunroof a) => JSObject -> a
 expr7 obj = obj ! label "name"
 
 testJS :: JSA () -> IO ()
-testJS o = sunroofCompileJS def "main" o >>= putStrLn
+testJS o = sunroofCompileJSA def "main" o >>= putStrLn
 
 askName :: JSA ()
 askName = do
