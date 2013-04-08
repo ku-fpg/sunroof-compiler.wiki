@@ -41,7 +41,7 @@ function to compile your expressions directly:
 
 ```haskell
 test :: (Sunroof a) => a -> IO ()
-test o = sunroofCompileJS def "main" (return o) >>= putStrLn
+test o = sunroofCompileJSA def "main" (return o) >>= putStrLn
 ```
 
 Lets look at the basic types that are provided. First of all there
@@ -153,7 +153,7 @@ To compile the following examples you can use the following function:
 
 ```haskell
 testJS :: JSA () -> IO ()
-testJS o = sunroofCompileJS def "main" o >>= putStrLn
+testJS o = sunroofCompileJSA def "main" o >>= putStrLn
 ```
 
 To get started with the `JS` monad lets look at a small example:
@@ -228,11 +228,11 @@ provided through `Language.Sunroof.JS.Canvas`.
 
 ### The Compiler
 
-To compile your `JS` monad you can use the `sunroofCompileJS` 
+To compile your `JS` monad you can use the `sunroofCompileJSA` 
 function.
 
 ```haskell
-compileSunroofJS def "main" example
+compileSunroofJSA def "main" example
 ```
 
 The first parameter contains the compiler options. Just
