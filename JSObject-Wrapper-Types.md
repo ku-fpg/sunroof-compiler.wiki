@@ -5,7 +5,7 @@ It is sometimes useful to introduce wrapper types (e.g. `JSDate`, `JSCanvas`) ar
 * `IfB` - Without `ifB` will not be available for the wrapper.
 * `EqB` - This should be implemented with reference equality to be consistent with Javascript. This also means it is always possible to implement this class.
 
-For simple wrappers, like the one given in the example below, you can also use the module `Language.Sunroof.TH` to derive all instances except the `EqB` instance, through template Haskell.
+**Template Haskell:** For simple wrappers, like the one given in the example below, you can also use the module `Language.Sunroof.TH` to derive all instances except the `EqB` instance, through template Haskell.
 
 ## Example
 
