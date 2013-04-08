@@ -63,3 +63,9 @@ When providing bindings for Javascript APIs use the following naming conventions
   keyword or common function in Haskell, append a prime to the name.
   
   _Example_: `data` becomes `data' :: JSSelector JSObject` (example from [Canvas API](http://www.w3schools.com/tags/canvas_imagedata_data.asp))
+
+* **Higher Order Functions**: If a function or method takes 
+  a function or continuation as argument, the parameter is given as a 
+  Haskell function, not as `JSFunction` or `JSContinuation`.
+  
+  _Example_: `setTimeout :: (() -> JSB ()) -> JSNumber -> JSObject -> JS t JSNumber` instead of `setTimeout :: JSContinuation () -> JSNumber -> JSObject -> JS t JSNumber` (example from [JavaScript API](http://www.w3schools.com/jsref/met_win_settimeout.asp))
