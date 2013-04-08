@@ -41,7 +41,7 @@ function to compile your expressions directly:
 
 ```haskell
 test :: (Sunroof a) => a -> IO ()
-test o = sunroofCompileJS def "main" (return o) >>= putStrLn
+test o = sunroofCompileJSA def "main" (return o) >>= putStrLn
 ```
 
 Lets look at the basic types that are provided. First of all there
@@ -153,7 +153,7 @@ To compile the following examples you can use the following function:
 
 ```haskell
 testJS :: JSA () -> IO ()
-testJS o = sunroofCompileJS def "main" o >>= putStrLn
+testJS o = sunroofCompileJSA def "main" o >>= putStrLn
 ```
 
 To get started with the `JS` monad lets look at a small example:
@@ -228,11 +228,11 @@ provided through `Language.Sunroof.JS.Canvas`.
 
 ### The Compiler
 
-To compile your `JS` monad you can use the `sunroofCompileJS` 
+To compile your `JS` monad you can use the `sunroofCompileJSA` 
 function.
 
 ```haskell
-compileSunroofJS def "main" example
+compileSunroofJSA def "main" example
 ```
 
 The first parameter contains the compiler options. Just
@@ -355,13 +355,13 @@ stands for the atomic and `B` stands for the blocking model.
 
 In the atomic model threading is handeled as in JavaScript. There is
 only one thread and callbacks are executed as soon as that thread
-finishes its computation or an event occurs. It called atomic, because
+finishes its computation or an event occurs. It is called atomic, because
 the computation can not be interrupted or blocked. You can use the short-hand
 `JSA` to indicate the type of atomic computations.
 
 The blocking model enables you to use Haskell concurrency patterns in JavaScript.
 Sunroof offers the types `JSMVar` and `JSChan` for this purpose. They behave 
-like `MVar` and `Chan` in Haskell an suspend execution if needed.
+like `MVar` and `Chan` in Haskell and suspend execution if needed.
 
 TODO
 
