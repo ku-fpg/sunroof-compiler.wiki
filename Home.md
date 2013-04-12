@@ -9,6 +9,7 @@ Welcome to the sunroof wiki!
 
 ## Help for developers
 
+* [[Developer Readme]] - Installation instructions for the repositories.
 * [[Checkin Policy]]
 * [[Naming Conventions]]
 * [[JSObject Wrapper Types]]
