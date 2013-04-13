@@ -24,3 +24,6 @@ Other uses of JavaScript
 (Bryan O'Sullivan) Ah, so you're compiling Haskell to Javascript? Mmm, asm.js back end.
 
 asm.js is a lower-level subset of JavaScript to allow for faster runtimes.
+
+https://github.com/kripken/emscripten/wiki
+ * compiles LLVM to JavsScript
