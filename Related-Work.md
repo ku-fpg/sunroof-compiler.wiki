@@ -19,3 +19,8 @@ Continuations:
 Emulating Concurrency:
  Koen's poor mans, and Harrisons Cheap Threads, the Free Monad (which turns out to be the Continuation monad with a a parameter).
 
+Other uses of JavaScript
+
+(Bryan O'Sullivan) Ah, so you're compiling Haskell to Javascript? Mmm, asm.js back end.
+
+asm.js is a lower-level subset of JavaScript to allow for faster runtimes.
