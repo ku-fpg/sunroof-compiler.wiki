@@ -445,8 +445,9 @@ So you can see how each `takeMVar` waits until there is a token to take
 and each `putMVar` waits until there is no token inside anymore.
 
 Sometimes you need to use `JSA` code within `JSB`. In that case you can use 
-the function `liftJS` to lift the `JSA` into `JSB`. The other way around that
-is not possible.
+the function `liftJS` to lift the `JSA` into `JSB`. The other way around
+is not directly possible (though you can use `forkJS` to fork a new JSB
+thread from inside JSA.)
 
 This should be enough to get you started with `JSB`. 
 The sources for this small example can be found in [this file][ExamplesSrcPart03].
