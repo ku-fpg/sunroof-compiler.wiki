@@ -368,7 +368,7 @@ To compile `JSB` code you can use the function `sunroofCompileJSB`.
 It has the same signature as `sunroofCompileJSA`:
 
 ```haskell
-sunroofCompileJSB :: CompilerOpts -> String -> JS B () -> IO String
+sunroofCompileJSB :: CompilerOpts -> String -> JS 'B () -> IO String
 ```
 
 We promised that the blocking model enables us to use Haskell
@@ -403,7 +403,7 @@ Lets look at a simple example. It shows how we can
 interleave computations by using `JSMVar`.
 
 ```haskell
-interleaveJS :: JS B ()
+interleaveJS :: JS 'B ()
 interleaveJS = do
   mvarA <- newMVar "A"
   mvarB <- newEmptyMVar

@@ -9,7 +9,7 @@ import Language.Sunroof
 import Language.Sunroof.Server
 import Language.Sunroof.JS.Browser
 
-interleaveJS :: JS B ()
+interleaveJS :: JS 'B ()
 interleaveJS = do
   mvarA <- newMVar "A"
   mvarB <- newEmptyMVar
@@ -28,7 +28,7 @@ main :: IO ()
 main = sunroofServer def $ \eng -> do
          asyncJS eng interleaveJS
 
-compile :: JS B () -> IO ()
+compile :: JS 'B () -> IO ()
 compile o = sunroofCompileJSB def "main" o >>= putStrLn
 
 
